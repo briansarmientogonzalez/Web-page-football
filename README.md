@@ -1,9 +1,6 @@
 # Web-page-football
 
-One Paragraph of the project description
-
-Initially appeared on
-[gist](https://gist.github.com/PurpleBooth/109311bb0361f32d87a2). But the page cannot open anymore so that is why I have moved it here.
+A page about the football and football players present. This is a test to practice too.
 
 ## Getting Started
 
@@ -14,8 +11,6 @@ for notes on deploying the project on a live system.
 ### Prerequisites
 
 Requirements for the software and other tools to build, test and push 
-- [Example 1](https://www.example.com)
-- [Example 2](https://www.example.com)
 
 ### Installing
 
@@ -73,12 +68,8 @@ repository](https://github.com/PurpleBooth/a-good-readme-template/tags).
 
 ## Authors
 
-  - **Billie Thompson** - *Provided README Template* -
-    [PurpleBooth](https://github.com/PurpleBooth)
-
-See also the list of
-[contributors](https://github.com/PurpleBooth/a-good-readme-template/contributors)
-who participated in this project.
+  - **Brian Sarmiento** - *Web-page-football* -
+    [briansarmientogonzalez](https://github.com/briansarmientogonzalez)
 
 ## License
 
