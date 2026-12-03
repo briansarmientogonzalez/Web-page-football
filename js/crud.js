@@ -5,7 +5,7 @@ const inputNombre = document.getElementById('nombre');
 const inputPosicion = document.getElementById('posicion');
 const inputEquipo = document.getElementById('equipo');
 
-// READ: Obtener datos de localStorage o iniciar array vacío
+// READ:
 let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
 
 function guardarEnStorage() {
@@ -29,7 +29,7 @@ function renderizarTabla() {
   });
 }
 
-// CREATE & UPDATE: Guardar nuevo o actualizar existente
+// CREATE & UPDATE:
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const id = inputId.value;
@@ -55,7 +55,7 @@ form.addEventListener('submit', (e) => {
   inputId.value = '';
 });
 
-// Preparar formulario para UPDATE
+// UPDATE
 window.editarJugador = (id) => {
   const jugador = jugadores.find(j => j.id === id);
   if (!jugador) return;
@@ -66,7 +66,7 @@ window.editarJugador = (id) => {
   inputEquipo.value = jugador.equipo;
 };
 
-// DELETE: Eliminar registro con confirmación
+// DELETE:
 window.eliminarJugador = (id) => {
   if (!confirm('¿Seguro que quieres eliminar este registro?')) return;
   jugadores = jugadores.filter(j => j.id !== id);
@@ -76,3 +76,4 @@ window.eliminarJugador = (id) => {
 
 // Cargar datos al abrir la página
 renderizarTabla();
+
