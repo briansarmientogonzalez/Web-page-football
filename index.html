@@ -121,6 +121,34 @@
                 </div>  
             </div>
         </section>
+
+        <!-- Dentro de index.html -->
+        <section id="gestion-crud">
+            <h2>Gestión de Jugadores</h2>
+
+            <form id="form-jugador">
+                <input type="hidden" id="jugador-id">
+                <input type="text" id="nombre" placeholder="Nombre del jugador" required>
+                <input type="text" id="posicion" placeholder="Posición (ej. Delantero)" required>
+                <input type="text" id="equipo" placeholder="Equipo" required>
+                <button type="submit" id="btn-guardar">Guardar</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Posición</th>
+                        <th>Equipo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-jugadores"></tbody>
+            </table>
+        </section>
+
+        <script src="js/crud.js"></script>
+        
     </main>
     <footer>
         <section id="Contacto">
