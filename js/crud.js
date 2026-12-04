@@ -1,79 +1,118 @@
 const form = document.getElementById('form-player');
-const lista = document.getElementById('list-players');
+const list = document.getElementById('list-players');
 const inputId = document.getElementById('player-id');
-const inputNombre = document.getElementById('name');
-const inputPosicion = document.getElementById('position');
-const inputEquipo = document.getElementById('team');
+const inputName = document.getElementById('name');
+const inputPosition = document.getElementById('position');
+const inputTeam = document.getElementById('team');
+const btnSave = document.getElementById('btn-save');
 
-// READ:
-let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
-
-function guardarEnStorage() {
-  localStorage.setItem('jugadores', JSON.stringify(jugadores));
+// --- BACKGROUND COLOR CHANGER ---
+function listenOnGreenButton() {
+  const greenButton = document.getElementById('green-button');
+  greenButton.addEventListener('click', changeColorToGreen);
 }
 
-function renderizarTabla() {
-  lista.innerHTML = '';
-  jugadores.forEach((jugador) => {
-    const fila = document.createElement('tr');
-    fila.innerHTML = `
-      <td>${jugador.nombre}</td>
-      <td>${jugador.posicion}</td>
-      <td>${jugador.equipo}</td>
+function changeColorToGreen() {
+  console.log('Green button was clicked');
+  const crudSection = document.getElementById('crud');
+  crudSection.style.backgroundColor = '#1e5631'; // Football pitch green
+}
+
+function listenOnBlueButton() {
+  const blueButton = document.getElementById('blue-button');
+  blueButton.addEventListener('click', changeColorToBlue);
+}
+
+function changeColorToBlue() {
+  console.log('Blue button was clicked');
+  const crudSection = document.getElementById('crud');
+  crudSection.style.backgroundColor = '#1b3b6f'; // Stadium blue
+}
+
+function listenOnRedButton() {
+  const redButton = document.getElementById('red-button');
+  redButton.addEventListener('click', changeColorToRed);
+}
+
+function changeColorToRed() {
+  console.log('Red button was clicked');
+  const crudSection = document.getElementById('crud');
+  crudSection.style.backgroundColor = '#781d26'; // Crimson red
+}
+
+listenOnGreenButton();
+listenOnBlueButton();
+listenOnRedButton();
+
+// --- CRUD OPERATIONS ---
+// READ: Load players from LocalStorage
+let players = JSON.parse(localStorage.getItem('players')) || [];
+
+function saveToStorage() {
+  localStorage.setItem('players', JSON.stringify(players));
+}
+
+function renderTable() {
+  list.innerHTML = '';
+  players.forEach((player) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${player.name}</td>
+      <td>${player.position}</td>
+      <td>${player.team}</td>
       <td>
-        <button onclick="editarJugador(${player.id})">Editar</button>
-        <button onclick="eliminarJugador(${player.id})">Eliminar</button>
+        <button type="button" onclick="editPlayer(${player.id})">Edit</button>
+        <button type="button" onclick="deletePlayer(${player.id})">Delete</button>
       </td>
     `;
-    lista.appendChild(fila);
+    list.appendChild(row);
   });
 }
 
-// CREATE & UPDATE:
+// CREATE & UPDATE: Handle form submission
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const id = inputId.value;
 
-  const datosJugador = {
+  const playerData = {
     id: id ? Number(id) : Date.now(),
-    nombre: inputNombre.value.trim(),
-    posicion: inputPosicion.value.trim(),
-    equipo: inputEquipo.value.trim()
+    name: inputName.value.trim(),
+    position: inputPosition.value.trim(),
+    team: inputTeam.value.trim()
   };
 
   if (id) {
-    // Actualizar
-    jugadores = jugadores.map(j => j.id === Number(id) ? datosJugador : j);
+    players = players.map(p => p.id === Number(id) ? playerData : p);
   } else {
-    // Crear
-    jugadores.push(datosJugador);
+    players.push(playerData);
   }
 
-  guardarEnStorage();
-  renderizarTabla();
+  saveToStorage();
+  renderTable();
   form.reset();
   inputId.value = '';
+  btnSave.textContent = 'Save';
 });
 
-// UPDATE
-window.editarJugador = (id) => {
-  const jugador = jugadores.find(j => j.id === id);
-  if (!jugador) return;
+// UPDATE: Load player data into the form
+window.editPlayer = (id) => {
+  const player = players.find(p => p.id === id);
+  if (!player) return;
 
-  inputId.value = jugador.id;
-  inputNombre.value = jugador.nombre;
-  inputPosicion.value = jugador.posicion;
-  inputEquipo.value = jugador.equipo;
+  inputId.value = player.id;
+  inputName.value = player.name;
+  inputPosition.value = player.position;
+  inputTeam.value = player.team;
+  btnSave.textContent = 'Update';
 };
 
-// DELETE:
-window.eliminarJugador = (id) => {
-  if (!confirm('¿Seguro que quieres eliminar este registro?')) return;
-  jugadores = jugadores.filter(j => j.id !== id);
-  guardarEnStorage();
-  renderizarTabla();
+// DELETE: Remove player from the list
+window.deletePlayer = (id) => {
+  if (!confirm('Are you sure you want to delete this record?')) return;
+  players = players.filter(p => p.id !== id);
+  saveToStorage();
+  renderTable();
 };
 
-// Cargar datos al abrir la página
-renderizarTabla();
-
+// Load data when the page opens
+renderTable();
