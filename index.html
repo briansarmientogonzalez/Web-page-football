@@ -122,32 +122,39 @@
             </div>
         </section>
 
-        <!-- Parte CRUD de index.html -->
         <section id="crud">
-            <h2>Gestión de Jugadores</h2>
+    <h2>Player Management</h2>
 
-            <form id="form-player">
-                <input type="hidden" id="player-id">
-                <input type="text" id="name" placeholder="Nombre del jugador" required>
-                <input type="text" id="position" placeholder="Posición (ej. Delantero)" required>
-                <input type="text" id="team" placeholder="Equipo" required>
-                <button type="submit" id="btn-save">Guardar</button>
-            </form>
+    <!-- Theme background buttons -->
+    <div class="theme-buttons">
+        <span>Background theme:</span>
+        <button type="button" id="green-button">Green</button>
+        <button type="button" id="blue-button">Blue</button>
+        <button type="button" id="red-button">Red</button>
+    </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Posición</th>
-                        <th>Equipo</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="list-player"></tbody>
-            </table>
-        </section>
+    <form id="form-player">
+        <input type="hidden" id="player-id">
+        <input type="text" id="name" placeholder="Player name" required>
+        <input type="text" id="position" placeholder="Position (e.g. Forward)" required>
+        <input type="text" id="team" placeholder="Team" required>
+        <button type="submit" id="btn-save">Save</button>
+    </form>
 
-        <script src="js/crud.js"></script>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Team</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="list-players"></tbody>
+    </table>
+</section>
+
+<script src="js/crud.js"></script>
         
     </main>
     <footer>
