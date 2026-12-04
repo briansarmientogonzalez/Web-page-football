@@ -123,31 +123,31 @@
         </section>
 
         <section id="crud">
-    <h2>Player Management</h2>
+    <h2>Gestion de Jugadores</h2>
 
     <!-- Theme background buttons -->
     <div class="theme-buttons">
-        <span>Background theme:</span>
-        <button type="button" id="green-button">Green</button>
-        <button type="button" id="blue-button">Blue</button>
-        <button type="button" id="red-button">Red</button>
+        <span>Color del fondo:</span>
+        <button type="button" id="green-button">Verde</button>
+        <button type="button" id="blue-button">Azul</button>
+        <button type="button" id="red-button">rojo</button>
     </div>
 
     <form id="form-player">
         <input type="hidden" id="player-id">
-        <input type="text" id="name" placeholder="Player name" required>
-        <input type="text" id="position" placeholder="Position (e.g. Forward)" required>
-        <input type="text" id="team" placeholder="Team" required>
-        <button type="submit" id="btn-save">Save</button>
+        <input type="text" id="Name" placeholder="Nombre del jugador" required>
+        <input type="text" id="Position" placeholder="Posicion (e.g. Ferran)" required>
+        <input type="text" id="Team" placeholder="Equipo" required>
+        <button type="submit" id="btn-save">Guardar</button>
     </form>
 
     <table>
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Position</th>
-                <th>Team</th>
-                <th>Actions</th>
+                <th>Nombre</th>
+                <th>Posicion</th>
+                <th>Equipo</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody id="list-players"></tbody>

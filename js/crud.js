@@ -15,7 +15,7 @@ function listenOnGreenButton() {
 function changeColorToGreen() {
   console.log('Green button was clicked');
   const crudSection = document.getElementById('crud');
-  crudSection.style.backgroundColor = '#1e5631'; // Football pitch green
+  crudSection.style.backgroundColor = '#1e5631'; 
 }
 
 function listenOnBlueButton() {
@@ -26,7 +26,7 @@ function listenOnBlueButton() {
 function changeColorToBlue() {
   console.log('Blue button was clicked');
   const crudSection = document.getElementById('crud');
-  crudSection.style.backgroundColor = '#1b3b6f'; // Stadium blue
+  crudSection.style.backgroundColor = '#1b3b6f'; 
 }
 
 function listenOnRedButton() {
@@ -37,7 +37,7 @@ function listenOnRedButton() {
 function changeColorToRed() {
   console.log('Red button was clicked');
   const crudSection = document.getElementById('crud');
-  crudSection.style.backgroundColor = '#781d26'; // Crimson red
+  crudSection.style.backgroundColor = '#781d26'; 
 }
 
 listenOnGreenButton();
@@ -108,7 +108,7 @@ window.editPlayer = (id) => {
 
 // DELETE: Remove player from the list
 window.deletePlayer = (id) => {
-  if (!confirm('Are you sure you want to delete this record?')) return;
+  if (!confirm('¿Estas seguro que lo quieres borrar?')) return;
   players = players.filter(p => p.id !== id);
   saveToStorage();
   renderTable();
