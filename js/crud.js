@@ -1,9 +1,9 @@
-const form = document.getElementById('form-jugador');
-const lista = document.getElementById('lista-jugadores');
-const inputId = document.getElementById('jugador-id');
-const inputNombre = document.getElementById('nombre');
-const inputPosicion = document.getElementById('posicion');
-const inputEquipo = document.getElementById('equipo');
+const form = document.getElementById('form-player');
+const lista = document.getElementById('list-players');
+const inputId = document.getElementById('player-id');
+const inputNombre = document.getElementById('name');
+const inputPosicion = document.getElementById('position');
+const inputEquipo = document.getElementById('team');
 
 // READ:
 let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
@@ -21,8 +21,8 @@ function renderizarTabla() {
       <td>${jugador.posicion}</td>
       <td>${jugador.equipo}</td>
       <td>
-        <button onclick="editarJugador(${jugador.id})">Editar</button>
-        <button onclick="eliminarJugador(${jugador.id})">Eliminar</button>
+        <button onclick="editarJugador(${player.id})">Editar</button>
+        <button onclick="eliminarJugador(${player.id})">Eliminar</button>
       </td>
     `;
     lista.appendChild(fila);
